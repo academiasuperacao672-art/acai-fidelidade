@@ -2,6 +2,9 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
+const bcrypt = require('bcryptjs');
+const pool = require('./src/config/db');
 
 const authRoutes = require('./src/routes/authRoutes');
 const userRoutes = require('./src/routes/userRoutes');
@@ -45,7 +48,39 @@ app.use((err, req, res, next) => {
   res.status(500).json({ erro: 'Erro interno do servidor.' });
 });
 
+// =========================================================
+// Preparacao automatica do banco de dados ao iniciar o servidor
+// Cria as tabelas (se nao existirem) e um usuario administrador
+// padrao caso nenhum admin ainda exista. Isso evita a necessidade
+// de acessar um terminal/Shell manualmente (recurso pago no Render).
+// =========================================================
+async function prepararBancoDeDados() {
+  try {
+    const caminhoSchema = path.join(__dirname, 'database', 'schema.sql');
+    const sqlSchema = fs.readFileSync(caminhoSchema, 'utf8');
+    await pool.query(sqlSchema);
+    console.log('Banco de dados verificado/criado com sucesso.');
+
+    const existeAdmin = await pool.query(`SELECT id FROM usuarios WHERE tipo = 'admin' LIMIT 1`);
+    if (existeAdmin.rows.length === 0) {
+      const senhaHash = await bcrypt.hash('admin123', 10);
+      await pool.query(
+        `INSERT INTO usuarios (nome, email, senha_hash, tipo, pontos)
+         VALUES ($1, $2, $3, 'admin', 0)`,
+        ['Administrador', 'admin@acai.com', senhaHash]
+      );
+      console.log('Usuario administrador padrao criado: admin@acai.com / admin123');
+      console.log('IMPORTANTE: troque essa senha assim que possivel.');
+    }
+  } catch (err) {
+    console.error('Erro ao preparar o banco de dados:', err);
+  }
+}
+
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
+
+prepararBancoDeDados().finally(() => {
+  app.listen(PORT, () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
+  });
 });
