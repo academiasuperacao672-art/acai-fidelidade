@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Administrativo · Fidelidade Açaí</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="marca">
+        <div class="marca-bolinha"></div>
+        <div><h1>Painel Administrativo</h1></div>
+      </div>
+      <div class="topbar-acoes">
+        <span class="saudacao">Olá, <strong id="nomeUsuario">admin</strong></span>
+        <button class="btn btn-secundario btn-pequeno" id="btnSair">Sair</button>
+      </div>
+    </div>
+
+    <div class="conteudo">
+      <div class="metricas-grid" id="metricasGrid">
+        <div class="metrica"><div class="rotulo">Clientes</div><div class="valor" id="mClientes">-</div></div>
+        <div class="metrica"><div class="rotulo">Vendas</div><div class="valor" id="mVendas">-</div></div>
+        <div class="metrica"><div class="rotulo">Faturamento</div><div class="valor" id="mFaturamento">-</div></div>
+        <div class="metrica"><div class="rotulo">Pontos distribuídos</div><div class="valor" id="mPontos">-</div></div>
+        <div class="metrica"><div class="rotulo">Resgates</div><div class="valor" id="mResgates">-</div></div>
+      </div>
+
+      <div class="abas">
+        <button class="aba-btn ativa" data-aba="clientes">Clientes</button>
+        <button class="aba-btn" data-aba="produtos">Produtos</button>
+        <button class="aba-btn" data-aba="compras">Registrar compra</button>
+        <button class="aba-btn" data-aba="cupons">Cupons</button>
+        <button class="aba-btn" data-aba="resgates">Resgates</button>
+        <button class="aba-btn" data-aba="relatorios">Relatórios</button>
+      </div>
+
+      <!-- CLIENTES -->
+      <div class="painel-aba ativa" id="aba-clientes">
+        <div class="secao-titulo"><h2>Clientes cadastrados</h2></div>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Nome</th><th>E-mail</th><th>Pontos</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="tabelaClientes"><tr><td colspan="5" class="texto-vazio">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRODUTOS -->
+      <div class="painel-aba" id="aba-produtos">
+        <div class="secao-titulo">
+          <h2>Produtos</h2>
+          <button class="btn btn-dourado btn-pequeno" id="btnNovoProduto">+ Novo produto</button>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Produto</th><th>Valor</th><th>Pontos gerados</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="tabelaProdutos"><tr><td colspan="5" class="texto-vazio">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REGISTRAR COMPRA -->
+      <div class="painel-aba" id="aba-compras">
+        <div class="secao-titulo"><h2>Registrar nova compra</h2></div>
+        <div class="cartao" style="max-width:480px;">
+          <div class="mensagem-erro" id="msgErroCompra"></div>
+          <div class="mensagem-ok" id="msgOkCompra"></div>
+          <div class="campo">
+            <label>Cliente</label>
+            <select id="selectClienteCompra"></select>
+          </div>
+          <div class="campo">
+            <label>Produto (opcional — define os pontos automaticamente)</label>
+            <select id="selectProdutoCompra">
+              <option value="">Nenhum — calcular pontos pelo valor</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Valor total da compra (R$)</label>
+            <input type="number" id="valorCompra" step="0.01" min="0" placeholder="0,00">
+          </div>
+          <button class="btn btn-primario" id="btnRegistrarCompra">Registrar compra</button>
+        </div>
+      </div>
+
+      <!-- CUPONS -->
+      <div class="painel-aba" id="aba-cupons">
+        <div class="secao-titulo">
+          <h2>Cupons e brindes</h2>
+          <button class="btn btn-dourado btn-pequeno" id="btnNovoCupom">+ Novo cupom</button>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Cupom</th><th>Pontos necessários</th><th>Validade</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="tabelaCupons"><tr><td colspan="5" class="texto-vazio">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RESGATES -->
+      <div class="painel-aba" id="aba-resgates">
+        <div class="secao-titulo"><h2>Resgates realizados</h2></div>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Cliente</th><th>Cupom</th><th>Pontos usados</th></tr></thead>
+            <tbody id="tabelaResgatesAdmin"><tr><td colspan="4" class="texto-vazio">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RELATORIOS -->
+      <div class="painel-aba" id="aba-relatorios">
+        <div class="secao-titulo"><h2>Clientes mais ativos</h2></div>
+        <div class="tabela-wrap" style="margin-bottom:28px;">
+          <table>
+            <thead><tr><th>Cliente</th><th>Compras</th><th>Total gasto</th></tr></thead>
+            <tbody id="tabelaClientesAtivos"><tr><td colspan="3" class="texto-vazio">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="secao-titulo"><h2>Cupons mais usados</h2></div>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Cupom</th><th>Total de resgates</th></tr></thead>
+            <tbody id="tabelaCuponsUsados"><tr><td colspan="2" class="texto-vazio">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRODUTO -->
+  <div class="modal-fundo" id="modalProduto">
+    <div class="modal">
+      <h3 id="tituloModalProduto">Novo produto</h3>
+      <div class="mensagem-erro" id="erroModalProduto"></div>
+      <input type="hidden" id="produtoId">
+      <div class="campo"><label>Nome</label><input type="text" id="produtoNome"></div>
+      <div class="form-linha">
+        <div class="campo"><label>Valor (R$)</label><input type="number" id="produtoValor" step="0.01" min="0"></div>
+        <div class="campo"><label>Pontos gerados</label><input type="number" id="produtoPontos" min="0"></div>
+      </div>
+      <div class="modal-acoes">
+        <button class="btn btn-secundario" onclick="fecharModal('modalProduto')">Cancelar</button>
+        <button class="btn btn-primario" id="btnSalvarProduto">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CUPOM -->
+  <div class="modal-fundo" id="modalCupom">
+    <div class="modal">
+      <h3 id="tituloModalCupom">Novo cupom</h3>
+      <div class="mensagem-erro" id="erroModalCupom"></div>
+      <input type="hidden" id="cupomId">
+      <div class="campo"><label>Nome</label><input type="text" id="cupomNome"></div>
+      <div class="campo"><label>Descrição (opcional)</label><input type="text" id="cupomDescricao"></div>
+      <div class="form-linha">
+        <div class="campo"><label>Pontos necessários</label><input type="number" id="cupomPontos" min="0"></div>
+        <div class="campo"><label>Validade (opcional)</label><input type="date" id="cupomValidade"></div>
+      </div>
+      <div class="modal-acoes">
+        <button class="btn btn-secundario" onclick="fecharModal('modalCupom')">Cancelar</button>
+        <button class="btn btn-primario" id="btnSalvarCupom">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR CLIENTE -->
+  <div class="modal-fundo" id="modalCliente">
+    <div class="modal">
+      <h3>Editar cliente</h3>
+      <div class="mensagem-erro" id="erroModalCliente"></div>
+      <input type="hidden" id="clienteId">
+      <div class="campo"><label>Nome</label><input type="text" id="clienteNome"></div>
+      <div class="campo"><label>E-mail</label><input type="email" id="clienteEmail"></div>
+      <div class="campo"><label>Nova senha (opcional)</label><input type="password" id="clienteSenha" placeholder="Deixe em branco para manter"></div>
+      <div class="modal-acoes">
+        <button class="btn btn-secundario" onclick="fecharModal('modalCliente')">Cancelar</button>
+        <button class="btn btn-primario" id="btnSalvarCliente">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

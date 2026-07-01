@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Fidelidade · Açaí</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="marca">
+        <div class="marca-bolinha"></div>
+        <div><h1>Fidelidade Açaí</h1></div>
+      </div>
+      <div class="topbar-acoes">
+        <span class="saudacao">Olá, <strong id="nomeUsuario">cliente</strong></span>
+        <button class="btn btn-secundario btn-pequeno" id="btnSair">Sair</button>
+      </div>
+    </div>
+
+    <div class="conteudo">
+      <div class="hero-pontos">
+        <div>
+          <div class="rotulo">Seus pontos</div>
+          <div class="valor-pontos" id="totalPontos">0</div>
+          <div class="descricao">Acumule pontos a cada compra e troque por cupons e brindes exclusivos.</div>
+        </div>
+      </div>
+
+      <div class="secao">
+        <div class="secao-titulo">
+          <h2>Cupons e brindes disponíveis</h2>
+        </div>
+        <div class="grid-cartoes" id="listaCupons">
+          <div class="texto-vazio">Carregando cupons...</div>
+        </div>
+      </div>
+
+      <div class="secao">
+        <div class="secao-titulo">
+          <h2>Histórico de compras</h2>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead>
+              <tr><th>Data</th><th>Valor</th><th>Pontos ganhos</th></tr>
+            </thead>
+            <tbody id="tabelaCompras">
+              <tr><td colspan="3" class="texto-vazio">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="secao">
+        <div class="secao-titulo">
+          <h2>Meus resgates</h2>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead>
+              <tr><th>Data</th><th>Cupom</th><th>Pontos usados</th></tr>
+            </thead>
+            <tbody id="tabelaResgates">
+              <tr><td colspan="3" class="texto-vazio">Carregando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-fundo" id="modalResgate">
+    <div class="modal">
+      <h3 id="modalTitulo">Confirmar resgate</h3>
+      <p id="modalTexto" style="color:var(--texto-suave); font-size:0.9rem; margin-bottom:6px;"></p>
+      <div class="mensagem-erro" id="modalErro"></div>
+      <div class="modal-acoes">
+        <button class="btn btn-secundario" id="btnCancelarResgate">Cancelar</button>
+        <button class="btn btn-dourado" id="btnConfirmarResgate">Confirmar resgate</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/cliente.js"></script>
+</body>
+</html>
